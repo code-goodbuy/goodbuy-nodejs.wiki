@@ -100,7 +100,7 @@ npm run local
 
 ## Overview of the structure
 
-![Overview of the structure](https://i.imgur.com/QYAK8Do.png)
+![Overview of the structure](https://i.imgur.com/9UyAgcm.png)
 
 ### NGINX Load Balancer
 
@@ -138,15 +138,37 @@ $ npm run test
 ### OWASP Threat Dragon Model
 ![Threat Model Overview](https://i.imgur.com/2LKnrl5.png)
 
-- ..
-- ..
-- ..
+This is a list of the cyber security measures we have implemented in our project.
+It implements the major threats we have assessed through our threat modelling.
+
+- Password hashed in database
+- Email verification
+- Input type validation
+- Input size validation
+- JWT authentication token
+- JWT refresh token
+- VPN for ssh access to our VPC / EC2 instances
+- Inbound restrictions on every EC2 instance for every service running
+- NGINX reverse proxy
+- HTTPS (TLS)
+- Changed default passwords
+- Restricted users for MongoDB & RabbitMQ
+- Secured secrets and credentials in environment variables
+- Configured headers:
+  - Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; style-src-elem gb-be.de;"
+  - Strict-Transport-Policy "max-age=31536000; includeSubDomains" always;
+  - X-Frame-Options: DENY
+  - X-Content-Type-Options nosniff
+  - X-XSS-Protection “1; mode=block”
+
+That last point gives us a A+ grade in the Mozilla Observatory ([link](https://observatory.mozilla.org/analyze/gb-be.de)).
+
 
 ## MongoDB NoSQL Database Model
 
 ### ![MongoDB NoSQL Database Model](https://i.imgur.com/GdF05wH.png)
 
-#### Features
+#### Notes
 - The database is centralized around product collection
 - Ean(barcode number) is absolute unique number, it is assigned as product Id and index
 - Brand/Corporation is embedded inside of product collection
@@ -155,11 +177,9 @@ $ npm run test
 - Product id and state has compound index for optimizing query speed
 - email field of user collection is indexed for optimizing query speed
 
-#### Backup Strategy
-- ..
-
-#### Rollback Strategy
-- ..
+#### Backup & Rollback Strategy
+![MongoDB Atlas Backup Status](https://i.imgur.com/pReaEvK.png)
+- Openfootfacts cluster snapshot is saved into AWS S3 bucket every 6 hour, the data can be restored via MongoDB Atlas console if necessary.
 
 
 ## Credits

@@ -15,6 +15,18 @@ There are many products that are behind several suspicious corporations that are
 
 Our goal was to provide the information more closely. We come up with a user story that users can scan the product while purchasing and our product can give you the information back about the exact product info based on barcode i.e. ean number. 
 
+## Product Basic Usage
+Our product enables user to do the following:
+
+1. Scan the ean of the product
+2. Send the request with ean 
+3. Check the database if the product exists already
+4. If yes, send back the information of the product
+5. If no, save the product and trigger the scraper for later search result
+
+## What is it?
+
+Backend infrastructure of this project mainly consists of four micro services - REST API, RabbitMQ scraper, monitoring server and mongoDB database. We also have a image recognition service server, though it will be connected later on.
 
 ## Build Status
 
@@ -25,17 +37,6 @@ Our goal was to provide the information more closely. We come up with a user sto
 ![Issues](https://img.shields.io/github/issues-pr/code-goodbuy/goodbuy-nodejs.svg)
 ![Issues](https://img.shields.io/github/issues-pr-closed/code-goodbuy/goodbuy-nodejs.svg)
 
-
-## Usage
-Our product enables user to do the following:
-
-1. Scan the ean of the product
-2. Send the request with ean 
-3. Check the database if the product exists already
-4. If yes, send back the information of the product
-5. If no, save the product and trigger the scraper for later search result
-
-
 ## Built with
 
 ![ts](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
@@ -44,11 +45,7 @@ Our product enables user to do the following:
 ![mongodb](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 ![aws](https://img.shields.io/badge/Amazon_AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
 
-..and RabbitMQ, Docker too!
-
-## What is it?
-
-Backend infrastructure of this project mainly consists of four micro services - REST API, RabbitMQ scraper, monitoring server and mongoDB database. We also have a image recognition service server, though it will be connected later on.
+..and RabbitMQ, Docker too! (can't find the badge :D)
 
 ## Setup
 

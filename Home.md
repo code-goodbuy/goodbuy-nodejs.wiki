@@ -26,7 +26,6 @@ Our goal was to provide the information more closely. We come up with a user sto
 ![Issues](https://img.shields.io/github/issues-pr-closed/code-goodbuy/goodbuy-nodejs.svg)
 
 
-
 ## Usage
 Our product enables user to do the following:
 
@@ -45,7 +44,7 @@ Our product enables user to do the following:
 ![mongodb](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
 ![aws](https://img.shields.io/badge/Amazon_AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
 
-..RabbitMQ, Docker too!
+..and RabbitMQ, Docker too!
 
 ## What is it?
 
@@ -175,7 +174,7 @@ $ npm run test
 
 ## Licence
 
-[![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE) GoodBuy team
+[![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE)
 
 
 

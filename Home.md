@@ -1,0 +1,182 @@
+# Welcome to Goodbuy Wiki!
+## Goodbuy Backend Repository
+
+
+## Introduction
+ 
+This is the repository of Goodbuy Project CODE University SS 2021. Detailed information can be found [here](https://app.code.berlin/projects/ckjaeqzpr00720vmeeznknkuh). 
+
+
+## Motivation 
+
+Consume for a better world! Project Goodbuy is about providing guidance to customers who need information for sustainable consumption patterns as a web application. 
+
+There are many products that are behind several suspicious corporations that are not easy to notice that the product is from these companies. There are also so many subsidiaries of these companies that it is not easy to notice where it’s from.  
+
+Our goal was to provide the information more closely. We come up with a user story that users can scan the product while purchasing and our product can give you the information back about the exact product info based on barcode i.e. ean number. 
+
+
+## Build Status
+
+[![Build Status](https://travis-ci.com/code-goodbuy/goodbuy-nodejs.svg?branch=dev)](https://travis-ci.com/code-goodbuy/goodbuy-nodejs)
+[![Maintenance](https://img.shields.io/badge/Maintained%3F-yes-green.svg)](https://github.com/code-goodbuy/goodbuy-nodejs)
+![Issues](https://img.shields.io/github/issues/code-goodbuy/goodbuy-nodejs.svg)
+![Issues](https://img.shields.io/github/issues-closed/code-goodbuy/goodbuy-nodejs.svg)
+![Issues](https://img.shields.io/github/issues-pr/code-goodbuy/goodbuy-nodejs.svg)
+![Issues](https://img.shields.io/github/issues-pr-closed/code-goodbuy/goodbuy-nodejs.svg)
+
+
+
+## Usage
+Our product enables user to do the following:
+
+1. Scan the ean of the product
+2. Send the request with ean 
+3. Check the database if the product exists already
+4. If yes, send back the information of the product
+5. If no, save the product and trigger the scraper for later search result
+
+
+## Built with
+
+![ts](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![nodejs](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![express](https://img.shields.io/badge/Express.js-404D59?style=for-the-badge)
+![mongodb](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
+![aws](https://img.shields.io/badge/Amazon_AWS-232F3E?style=for-the-badge&logo=amazon-aws&logoColor=white)
+
+..RabbitMQ, Docker too!
+
+## What is it?
+
+Backend infrastructure of this project mainly consists of four micro services - REST API, RabbitMQ scraper, monitoring server and mongoDB database. We also have a image recognition service server, though it will be connected later on.
+
+## Setup
+
+Prerequisite: 
+- Env variables - [Passcamp](https://www.passcamp.com/) or contact one of our contributor via email or discord channel!
+- Node.js 14.16.1^ 
+- MongoDB community 4.4.1^
+
+### Installation
+
+You can run the REST API server locally.
+1. Clone the source code 
+```
+git clone https://github.com/code-goodbuy/goodbuy-nodejs && cd goodbuy-nodejs
+```
+
+2. Checkout the dev branch
+```
+git checkout dev
+```
+
+3. Add global ENV variables (list shared via PassCamp) - mandatory
+4. Install Node.js (will also install NPM)
+5. Install MongoDB as local database and run the service daemon
+
+- [Ubuntu](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/)
+```
+sudo service mongodb start
+```
+- macOS
+```
+brew services start mongodb-community@4.4
+```
+
+6. Install project dependencies
+```
+npm i
+```
+
+7. To compile Typescript, move to /src folder
+```
+npx tsc -w -p .
+``` 
+
+8. Run the server locally
+```
+npm run local
+```
+
+
+
+
+## Overview of the structure
+
+![Overview of the structure](https://i.imgur.com/QYAK8Do.png)
+
+### NGINX Load Balancer
+
+- It is currently connected to the REST API server and scraper but it can be connected to more API servers later if necessary. It is supposed to handle all the requests from the client and distributes the load into multiple servers when heavy traffic happens. For current iteration we don’t necessarily need the load balancer but we placed it for scalability in mind. 
+
+### REST API Server
+
+- As the diagram above shows, it is the center of the backend system. It only serves as an API server. It receives the REST API request from the client and responses with data from mongoDB accordingly.  Potentially every API call would be saved in /log, transferred to a centralized monitoring server for analysis of the traffic. 
+
+
+- Detailed API documentation can be found [here](https://app.swaggerhub.com/apis-docs/Goodbuy-node/Goodbuy/1.0.0#/) in swaggerhub.
+
+
+### RabbitMQ Message Broker
+
+- RabbitMQ scraper server is for patching the data from openfoodfact database to the matched product collection in mongoDB. It only gets triggered when a user requests for non-exist product in our database. 
+
+### Prometheus/Grafana Monitoring Server
+
+- The name is self explanatory - it gathers hardware metrics of every AWS instance from node-exporter agent and API calls into one place for observability purposes. You can set the notification setup on certain metrics to be alerted in a timely manner. 
+
+### MongoDB Atlas
+
+- Currently we use our database on MongoDB Atlas as a platform. It serves mainly two instances - team Goodbuy database and openfootfact database that we cloned from [here](https://world.openfoodfacts.org/). 
+
+## Tests
+
+To run the tests:
+```
+$ npm run test
+```
+
+## Security Measures
+
+### OWASP Threat Dragon Model
+![Threat Model Overview](https://i.imgur.com/2LKnrl5.png)
+
+- ..
+- ..
+- ..
+
+## MongoDB NoSQL Database Model
+
+### ![MongoDB NoSQL Database Model](https://i.imgur.com/GdF05wH.png)
+
+#### Features
+- The database is centralized around product collection
+- Ean(barcode number) is absolute unique number, it is assigned as product Id and index
+- Brand/Corporation is embedded inside of product collection
+- One user can have many product: it can be changed in upcoming iteration
+- Product collection have scraper_info field for enumerating unscraped product feature
+- Product id and state has compound index for optimizing query speed
+- email field of user collection is indexed for optimizing query speed
+
+#### Backup Strategy
+- ..
+
+#### Rollback Strategy
+- ..
+
+
+## Credits
+
+@5h3rr1ll - Anthony Sherrill  
+@Darjusch - Darjusch Schrand  
+@jwdotpark - Jongwoo Park  
+@d-pettersson - David Pettersson
+
+## Licence
+
+[![GitHub license](https://img.shields.io/github/license/Naereen/StrapDown.js.svg)](https://github.com/Naereen/StrapDown.js/blob/master/LICENSE) GoodBuy team
+
+
+
+

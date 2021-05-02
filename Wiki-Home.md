@@ -13,20 +13,20 @@ Consume for a better world! Project Goodbuy is about providing guidance to custo
 
 There are many products that are behind several suspicious corporations that are not easy to notice that the product is from these companies. There are also so many subsidiaries of these companies that it is not easy to notice where it’s from.  
 
-Our goal was to provide the information more closely. We come up with a user story that users can scan the product while purchasing and our product can give you the information back about the exact product info based on barcode i.e. ean number. 
+Our goal was to provide the information more closely. We come up with a user story that users can scan the product while purchasing and our product can give you the information back about the exact product info based on barcode i.e. EAN number. 
 
 ## Product Basic Usage
-Our product enables user to do the following:
+Our product enables the user to do the following:
 
-1. Scan the ean of the product
-2. Send the request with ean 
+1. Scan the EAN of the product
+2. Send the request with EAN 
 3. Check the database if the product exists already
 4. If yes, send back the information of the product
 5. If no, save the product and trigger the scraper for later search result
 
 ## What is it?
 
-Backend infrastructure of this project mainly consists of four micro services - REST API, RabbitMQ scraper, monitoring server and mongoDB database. We also have a image recognition service server, though it will be connected later on.
+The backend infrastructure of this project mainly consists of four microservices - REST API, RabbitMQ scraper, monitoring server, and MongoDB database. We also have an image recognition service server, though it will be connected later on.
 
 ## Build Status
 
@@ -69,7 +69,7 @@ git checkout dev
 
 3. Add global ENV variables (list shared via PassCamp) - mandatory
 4. Install Node.js (will also install NPM)
-5. Install MongoDB as local database and run the service daemon
+5. Install MongoDB as a local database and run the service daemon
 
 - [Ubuntu](https://docs.mongodb.com/manual/tutorial/install-mongodb-on-ubuntu/)
 ```
@@ -98,17 +98,17 @@ npm run local
 
 
 
-## Overview of the structure
+## Overview of the Structure
 
 ![Overview of the structure](https://i.imgur.com/9UyAgcm.png)
 
 ### NGINX Load Balancer
 
-- It is currently connected to the REST API server and scraper but it can be connected to more API servers later if necessary. It is supposed to handle all the requests from the client and distributes the load into multiple servers when heavy traffic happens. For current iteration we don’t necessarily need the load balancer but we placed it for scalability in mind. 
+- It is currently connected to the REST API server and scraper but it can be connected to more API servers later if necessary. It is supposed to handle all the requests from the client and distribute the load into multiple servers when heavy traffic happens. For the current iteration, we don’t necessarily need the load balancer but we placed it for scalability in mind. 
 
 ### REST API Server
 
-- As the diagram above shows, it is the center of the backend system. It only serves as an API server. It receives the REST API request from the client and responses with data from mongoDB accordingly.  Potentially every API call would be saved in /log, transferred to a centralized monitoring server for analysis of the traffic. 
+- As the diagram above shows, it is the center of the backend system. It only serves as an API server. It receives the REST API request from the client and responds with data from MongoDB accordingly.  Potentially every API call would be saved in /log, transferred to a centralized monitoring server for analysis of the traffic. 
 
 
 - Detailed API documentation can be found [here](https://app.swaggerhub.com/apis-docs/Goodbuy-node/Goodbuy/1.0.0#/) in swaggerhub.
@@ -116,15 +116,15 @@ npm run local
 
 ### RabbitMQ Message Broker
 
-- RabbitMQ scraper server is for patching the data from openfoodfact database to the matched product collection in mongoDB. It only gets triggered when a user requests for non-exist product in our database. 
+- RabbitMQ scraper server is for patching the data from OpenFoodFacts database to the matched product collection in MongoDB. It only gets triggered when a user requests a non-exist product in our database. 
 
 ### Prometheus/Grafana Monitoring Server
 
-- The name is self explanatory - it gathers hardware metrics of every AWS instance from node-exporter agent and API calls into one place for observability purposes. You can set the notification setup on certain metrics to be alerted in a timely manner. 
+- The name is self-explanatory - it gathers hardware metrics of every AWS instance from the node-exporter agent and API calls into one place for observability purposes. You can set the notification setup on certain metrics to be alerted in a timely manner. 
 
 ### MongoDB Atlas
 
-- Currently we use our database on MongoDB Atlas as a platform. It serves mainly two instances - team Goodbuy database and openfootfact database that we cloned from [here](https://world.openfoodfacts.org/). 
+- Currently, we use our database on MongoDB Atlas as a platform. It serves mainly two instances - team Goodbuy database and OpenFoodFacts database that we cloned from [here](https://world.openfoodfacts.org/). 
 
 ## Tests
 
@@ -138,10 +138,10 @@ $ npm run test
 ### OWASP Threat Dragon Model
 ![Threat Model Overview](https://i.imgur.com/2LKnrl5.png)
 
-This is a list of the cyber security measures we have implemented in our project.
-It implements the major threats we have assessed through our threat modelling.
+This is a list of the cybersecurity measures we have implemented in our project.
+It implements the major threats we have assessed through our threat modeling.
 
-- Password hashed in database
+- Password hashed in the database
 - Email verification
 - Input type validation
 - Input size validation
@@ -161,7 +161,7 @@ It implements the major threats we have assessed through our threat modelling.
   - X-Content-Type-Options nosniff
   - X-XSS-Protection “1; mode=block”
 
-That last point gives us a A+ grade in the Mozilla Observatory ([link](https://observatory.mozilla.org/analyze/gb-be.de)).
+That last point gives us an A+ grade in the Mozilla Observatory ([link](https://observatory.mozilla.org/analyze/gb-be.de)).
 
 
 ## MongoDB NoSQL Database Model
@@ -170,16 +170,16 @@ That last point gives us a A+ grade in the Mozilla Observatory ([link](https://o
 
 #### Notes
 - The database is centralized around product collection
-- Ean(barcode number) is absolute unique number, it is assigned as product Id and index
+- Ean(barcode number) is an absolute unique number, it is assigned as product Id and index
 - Brand/Corporation is embedded inside of product collection
-- One user can have many product: it can be changed in upcoming iteration
+- One user can have many products: it can be changed in the upcoming iteration
 - Product collection have scraper_info field for enumerating unscraped product feature
-- Product id and state has compound index for optimizing query speed
+- Product ID and state has a compound index for optimizing query speed
 - email field of user collection is indexed for optimizing query speed
 
 #### Backup & Rollback Strategy
 ![MongoDB Atlas Backup Status](https://i.imgur.com/pReaEvK.png)
-- Openfootfacts cluster snapshot is saved into AWS S3 bucket every 6 hour, the data can be restored via MongoDB Atlas console if necessary.
+- Openfootfacts cluster snapshot is saved into AWS S3 bucket every 6 hours, the data can be restored via MongoDB Atlas console if necessary.
 
 
 ## Credits

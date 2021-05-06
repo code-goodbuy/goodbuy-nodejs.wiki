@@ -166,7 +166,7 @@ That last point gives us an A+ grade in the Mozilla Observatory ([link](https://
 
 ## MongoDB NoSQL Database Model
 
-### ![MongoDB NoSQL Database Model](https://i.imgur.com/GdF05wH.png)
+### ![MongoDB NoSQL Database Model](https://cdn.discordapp.com/attachments/803208107173216287/839837149058826301/unknown.png)
 
 #### Notes
 - The database is centralized around product collection

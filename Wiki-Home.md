@@ -182,6 +182,32 @@ That last point gives us an A+ grade in the Mozilla Observatory ([link](https://
 - Openfootfacts cluster snapshot is saved into AWS S3 bucket every 6 hours, the data can be restored via MongoDB Atlas console if necessary.
 
 
+### What did we do:
+
+#### Darjusch
+   Setting up the backend architecture with Anthony.
+
+   RestAPI: 
+    JWT authentication and authorisation.
+    Everything related to Product, Authentication + Authorisation routes including validators, controllers, tests, middleware.
+    Error handler. 
+ 
+   
+  Documenting the api: ( for my routes )
+    https://app.swaggerhub.com/apis/Goodbuy-node/Goodbuy/1.0.0#free
+
+  Architectural design of api: ( a bit outdated )
+    https://cacoo.com/diagrams/rnbFT6a4SGyJymzM/4FB51
+
+  Monitoring: 
+   Grafana + Prometheus
+
+  Logging:  ( With Jongwoo ) 
+    Grafana + Loki + Promtrail  
+ 
+  Reverse Proxy: ( With Anthony ) 
+    Nginx
+
 ## Credits
 
 @5h3rr1ll - Anthony Sherrill  
